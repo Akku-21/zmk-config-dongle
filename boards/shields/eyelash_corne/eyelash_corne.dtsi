@@ -9,6 +9,10 @@
 #include "eyelash_corne-layouts.dtsi"
 
 / {
+    central_states_relay {
+        compatible = "zmk,central-states-relay";
+    };
+
     chosen {
         zmk,kscan = &kscan0;
         zmk,battery = &vbatt;

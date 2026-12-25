@@ -9,6 +9,10 @@
 
 / {
     #size-cells = <0>;
+
+    central_states_relay {
+        compatible = "zmk,central-states-relay";
+    };
     chosen {
         zmk,kscan = &mock_kscan;
         zmk,physical-layout = &physical_layout0;

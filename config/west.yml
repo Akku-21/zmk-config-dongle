@@ -6,8 +6,8 @@ manifest:
       url-base: https://github.com/a741725193
     - name: urob
       url-base: https://github.com/urob
-    - name: m165437
-      url-base: https://github.com/M165437
+    - name: artemyurov
+      url-base: https://github.com/ArtemYurov
     - name: prospector
       url-base: https://github.com/ilyasshafigin
   projects:
@@ -33,9 +33,12 @@ manifest:
     - name: zmk-new_corne
       remote: eyelash_corne
       revision: main
-    - name: nice-view-gem
-      remote: m165437
-      revision: main
+    - name: nice-view-central-relay
+      remote: artemyurov
+      revision: 49e1ba84e8d119483a53352742a5d5aeb6a0e148
+    - name: zmk-central-states-relay
+      remote: artemyurov
+      revision: b06a339c5a440edd5ac4a90909d55b9e3b9b7a30
     - name: prospector-zmk-module
       remote: prospector
       revision: main
