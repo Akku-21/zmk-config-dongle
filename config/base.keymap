@@ -61,7 +61,8 @@
                hold-trigger-key-positions = <TRIGGER_POS>;)
 
 MAKE_HRM(hml, &kp, &kp, KEYS_R THUMBS) // Left-hand HRMs.
-MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS) // Right-hand HRMs.
+// Right-hand HRMs. Alt stays LALT: RALT is AltGr in the host's layout (altgr-intl).
+MAKE_HRM(hmr, &kp, &kp, KEYS_L THUMBS)
 
 // Hack: Make HRM combos tap-only (cf, ZMK issue #544).
 #define ZMK_COMBO_8(NAME, TAP, POS, LAYERS, COMBO_MS, IDLE_MS, HOLD, SIDE)     \
@@ -107,7 +108,7 @@ MASK_MODS(masked_end,  (MOD_LCTL), &kp END)
 
 // Tap: repeat after alpha, else sticky-shift |
 // Shift + tap/ double-tap: caps-word | Hold: shift.
-#define MAGIC_SHIFT &magic_shift LSHFT 0
+#define MAGIC_SHIFT &magic_shift RSHFT 0
 ZMK_HOLD_TAP(magic_shift, bindings = <&kp>, <&magic_shift_tap>;
              flavor = "balanced"; tapping-term-ms = <200>;
              quick-tap-ms = <QUICK_TAP_MS>;)
@@ -187,7 +188,7 @@ ZMK_MACRO(leader_sft, bindings = <&sk LSHFT &leader>;)
 
 // Misc aliases. [TODO: clean up]
 #define CANCEL    &kp K_CANCEL            // Cancel caps-word & auto-layers.
-#define DSK_PREV  &hmr LCTRL LG(LC(LEFT)) // Previous desktop.
+#define DSK_PREV  &hmr RCTRL LG(LC(LEFT)) // Previous desktop.
 #define DSK_NEXT  &hmr LALT LG(LC(RIGHT)) // Next     desktop.
 #define PIN_WIN   &kp LG(LC(LS(Q)))       // Pin window across desktops.
 #define PIN_APP   &kp LG(LC(LS(A)))       // Pin application across desktops.
@@ -207,7 +208,7 @@ ZMK_BASE_LAYER(Base,
 // ╭───────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────╮          ╭───────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────╮
     &kp ESC         &kp X           &kp V           &kp L           &kp C           &kp W           ,           &kp K           &kp H           &kp G           &kp F           &kp Q           &kp SQT        ,
 // ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤          ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
-    &kp TAB         &hml LGUI U     &hml LALT I      &hml LSHFT A    &hml LCTRL E   &kp O          ,           &kp S           &hmr LCTRL N    &hmr RSHFT R    &hmr LALT T      &hmr LGUI D     &kp Y          ,
+    &kp TAB         &hml LGUI U     &hml LALT I      &hml LSHFT A    &hml LCTRL E   &kp O          ,           &kp S           &hmr RCTRL N    &hmr RSHFT R    &hmr LALT T      &hmr RGUI D     &kp Y          ,
 // ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤          ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
      &kp LCTRL       &kp U           &kp O           &kp A           &kp P           &kp Z          ,           &kp B           &kp M           &comma_morph    &dot_morph      &kp J           &qexcl         ,
 // ╰───────────────┴───────────────┴───────────────┼───────────────┼───────────────┼───────────────┤          ├───────────────┼───────────────┼───────────────┼───────────────┴───────────────┴───────────────╯
@@ -267,7 +268,7 @@ ZMK_BASE_LAYER(Num,
 // ╭───────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────╮          ╭───────────────┬───────────────┬───────────────┬───────────────┬───────────────┬───────────────╮
      ___            ___             &kp N7          &kp N8          &kp N9          ___            ,           ___             &kp N7          &kp N8          &kp N9          ___             ___            ,
 // ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤          ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
-     ___            &hml LGUI N0    &hml LALT N4    &hml LSHFT N5   &hml LCTRL N6   ___            ,           ___             &hmr RCTRL N4   &hmr RSHFT N5   &hmr LALT N6    &hmr LGUI N0    ___            ,
+     ___            &hml LGUI N0    &hml LALT N4    &hml LSHFT N5   &hml LCTRL N6   ___            ,           ___             &hmr RCTRL N4   &hmr RSHFT N5   &hmr LALT N6    &hmr RGUI N0    ___            ,
 // ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤          ├───────────────┼───────────────┼───────────────┼───────────────┼───────────────┼───────────────┤
      ___            ___             &kp N1          &kp N2          &kp N3          ___            ,           ___             &kp N1          &kp N2          &kp N3          ___             ___            ,
 // ╰───────────────┴───────────────┴───────────────┼───────────────┼───────────────┼───────────────┤          ├───────────────┼───────────────┼───────────────┼───────────────┴───────────────┴───────────────╯
