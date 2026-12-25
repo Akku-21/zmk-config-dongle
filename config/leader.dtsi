@@ -16,10 +16,10 @@
     };
 
 /* German umlauts */
-ZMK_LEADER_SEQUENCE(de_ae,      &kp RA(Q),      A)  // ä
-ZMK_LEADER_SEQUENCE(de_oe,      &de_oe,         O)  // ö
-ZMK_LEADER_SEQUENCE(de_ue,      &de_ue,         U)  // ü
-ZMK_LEADER_SEQUENCE(de_eszett,  &de_eszett,     S)  // ß
+ZMK_LEADER_SEQUENCE(de_ae,      DE_AE,          A)  // ä
+ZMK_LEADER_SEQUENCE(de_oe,      DE_OE,          O)  // ö
+ZMK_LEADER_SEQUENCE(de_ue,      DE_UE,          U)  // ü
+ZMK_LEADER_SEQUENCE(de_eszett,  DE_SZ,          S)  // ß
 
 /* Greek letters */
 ZMK_LEADER_SEQUENCE(el_alpha,   &el_alpha,      E A)  // α
